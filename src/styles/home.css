@@ -1,0 +1,222 @@
+.portfolio-home {
+  --home-paper: #f8f7f2;
+  --home-ink: #1f2922;
+  --home-muted: #515e54;
+  --home-accent: #28543d;
+  --home-line: #d5d9ce;
+  --home-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  background: var(--home-paper);
+  color: var(--home-ink);
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.portfolio-home a {
+  color: inherit;
+}
+
+.portfolio-home a:hover {
+  color: var(--home-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.portfolio-home :focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 4px;
+}
+
+.home-wrap {
+  width: min(100% - 3rem, 54rem);
+  margin-inline: auto;
+}
+
+.home-header,
+.home-header nav,
+.profile-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.home-header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--home-line);
+  min-height: 4.5rem;
+}
+
+.home-header nav,
+.profile-links {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.home-brand {
+  font-weight: 650;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--home-paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.home-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: clamp(3.75rem, 9vw, 6.5rem) clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.portfolio-home h1,
+.portfolio-home h2 {
+  font-family: var(--home-serif);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.portfolio-home h1 {
+  font-size: clamp(3.3rem, 9vw, 7rem);
+}
+
+.intro-focus {
+  margin-top: 0.7rem;
+  color: var(--home-accent);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 600;
+}
+
+.intro-bio {
+  max-width: 44ch;
+  margin-block: 1rem 1.5rem;
+  color: var(--home-muted);
+}
+
+.portfolio-home .resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--home-accent);
+  border-radius: 0.35rem;
+  background: var(--home-accent);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.portfolio-home .resume-link:hover {
+  background: #1f4532;
+  color: white;
+}
+
+.home-location {
+  flex: none;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+}
+
+.portfolio-home h2 {
+  font-size: clamp(2.15rem, 5vw, 3rem);
+}
+
+.home-work,
+.home-contact {
+  border-top: 1px solid var(--home-line);
+  padding-top: clamp(1.8rem, 5vw, 2.75rem);
+  scroll-margin-top: 1rem;
+}
+
+.project-list {
+  margin-top: 1rem;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem 2rem;
+  padding-block: 1.4rem;
+}
+
+.project-row + .project-row {
+  border-top: 1px solid var(--home-line);
+}
+
+.project-row h3 {
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.project-summary {
+  max-width: 61ch;
+  margin-top: 0.2rem;
+  color: var(--home-muted);
+}
+
+.project-stack {
+  margin-top: 0.45rem;
+  color: var(--home-muted);
+  font-size: 0.8125rem;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  padding-top: 0.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.project-actions a,
+.profile-links a {
+  white-space: nowrap;
+}
+
+.portfolio-home .project-actions a,
+.portfolio-home .home-contact a {
+  color: var(--home-accent);
+}
+
+.home-contact {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.15rem 2rem;
+  margin-top: 2rem;
+  padding-bottom: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.home-contact h2 {
+  margin-bottom: 0.45rem;
+}
+
+.home-contact a[href^="mailto:"] {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+@media (max-width: 38rem) {
+  .home-intro,
+  .home-contact {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-row {
+    grid-template-columns: 1fr;
+  }
+}

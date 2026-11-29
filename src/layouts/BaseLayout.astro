@@ -3,6 +3,7 @@ import config from "../../portfolio.config.json";
 import "../styles/global.css";
 
 const { title, description, ogImage } = config.site;
+const { minimal = false } = Astro.props;
 const pageTitle = Astro.props.title ? `${Astro.props.title} · ${title}` : title;
 const pageDescription = Astro.props.description ?? description;
 const canonical = new URL(Astro.url.pathname, config.site.url).toString();
@@ -17,9 +18,9 @@ const allowToggle = config.site.theme?.allowToggle ?? true;
 <!doctype html>
 <html
   lang="en"
-  data-theme={themeDefault}
-  data-default-theme={themeDefault}
-  data-allow-toggle={allowToggle ? "true" : "false"}
+  data-theme={minimal ? undefined : themeDefault}
+  data-default-theme={minimal ? undefined : themeDefault}
+  data-allow-toggle={minimal ? undefined : String(allowToggle)}
 >
   <head>
     <meta charset="utf-8" />
@@ -37,38 +38,47 @@ const allowToggle = config.site.theme?.allowToggle ?? true;
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     <link rel="icon" href={withBase("/favicon.svg")} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <script is:inline>
-      const root = document.documentElement;
-      const storedTheme = localStorage.getItem("theme");
-      const allowToggle = root.dataset.allowToggle === "true";
-      const defaultTheme = root.dataset.defaultTheme || "dark";
-      const theme = storedTheme || defaultTheme;
-      root.classList.toggle("dark", theme === "dark");
-      root.dataset.theme = theme;
-      if (!allowToggle) {
-        localStorage.removeItem("theme");
-      }
-    </script>
+    {!minimal && <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+      />
+      <script is:inline>
+        const root = document.documentElement;
+        const storedTheme = localStorage.getItem("theme");
+        const allowToggle = root.dataset.allowToggle === "true";
+        const defaultTheme = root.dataset.defaultTheme || "dark";
+        const theme = storedTheme || defaultTheme;
+        root.classList.toggle("dark", theme === "dark");
+        root.dataset.theme = theme;
+        if (!allowToggle) {
+          localStorage.removeItem("theme");
+        }
+      </script>
+    </>}
   </head>
-  <body class="relative overflow-x-hidden">
-    <main class="mx-auto w-full max-w-5xl px-6 pb-16 pt-6">
+  <body class={minimal ? "portfolio-home" : "relative overflow-x-hidden"}>
+    <slot name="header" />
+    <main
+      id={minimal ? "main-content" : undefined}
+      tabindex={minimal ? -1 : undefined}
+      class={minimal ? undefined : "mx-auto w-full max-w-5xl px-6 pb-16 pt-6"}
+    >
       <slot />
     </main>
-    <footer class="border-t border-ink/10 py-8">
-      <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted sm:flex-row">
-        <p>&copy; {new Date().getFullYear()} {config.profile.name}. All rights reserved.</p>
-        <div class="flex items-center gap-4">
-          <a href={`https://github.com/${config.social.github}`} class="transition-colors hover:text-ink">GitHub</a>
-          <a href={`https://linkedin.com/in/${config.social.linkedin}`} class="transition-colors hover:text-ink">LinkedIn</a>
-          <a href={`mailto:${config.social.email}`} class="transition-colors hover:text-ink">Email</a>
+    <slot name="footer">
+      <footer class="border-t border-ink/10 py-8">
+        <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} {config.profile.name}. All rights reserved.</p>
+          <div class="flex items-center gap-4">
+            <a href={`https://github.com/${config.social.github}`} class="transition-colors hover:text-ink">GitHub</a>
+            <a href={`https://linkedin.com/in/${config.social.linkedin}`} class="transition-colors hover:text-ink">LinkedIn</a>
+            <a href={`mailto:${config.social.email}`} class="transition-colors hover:text-ink">Email</a>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </slot>
   </body>
 </html>
